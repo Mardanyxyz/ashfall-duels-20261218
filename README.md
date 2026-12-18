@@ -3,6 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Play offline](https://img.shields.io/badge/play-offline%20in%20browser-orange.svg)](game/index.html)
 [![make.fun bounty](https://img.shields.io/badge/make.fun-best--card--game-blueviolet.svg)](https://make.fun/c/best-card-game-20261218-0000)
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/Mardanyxyz/ashfall-duels-20261218/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/Mardanyxyz/ashfall-duels-20261218/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 
 A three-lane card duel against the Warden of the ash gate, built for the
 [make.fun "Make the best card game" bounty](https://make.fun/c/best-card-game-20261218-0000).
