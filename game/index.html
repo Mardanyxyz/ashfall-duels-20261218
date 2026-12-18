@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall Duels — a three-lane card duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="embers"></div>
+
+    <!-- Opponent bar: portrait, life, energy, hidden hand, telegraphed intent -->
+    <header id="topbar">
+      <div class="hero-panel warden-panel" id="warden-hero">
+        <div class="portrait warden-portrait">🧙</div>
+        <div class="hero-meta">
+          <div class="hero-name">THE WARDEN <span class="hero-title">keeper of the ash gate</span></div>
+          <div class="hp-bar"><div class="hp-fill warden-fill" id="warden-hp-fill"></div><span class="hp-text" id="warden-hp-text">26 / 26</span></div>
+          <div class="energy-pips" id="warden-energy"></div>
+        </div>
+      </div>
+      <div id="intent-banner"><span id="intent-icon">👁️</span><span id="intent-text">The Warden watches…</span></div>
+      <div id="warden-hand" title="The Warden's hand"></div>
+      <div id="turn-badge">TURN <b id="turn-number">1</b></div>
+    </header>
+
+    <!-- The three lanes, opponent side then player side -->
+    <section class="lanes" id="warden-lanes"></section>
+    <div id="midbar">
+      <div id="deck-counts"></div>
+      <div id="message-line">Your move, duelist.</div>
+      <div id="resonance-tracker"></div>
+    </div>
+    <section class="lanes" id="player-lanes"></section>
+
+    <!-- Player bar: hero, energy orbs, hand fan, end turn -->
+    <footer id="playerbar">
+      <div class="hero-panel player-panel" id="player-hero">
+        <div class="portrait player-portrait">🦸</div>
+        <div class="hero-meta">
+          <div class="hero-name">YOU <span class="hero-title">the ember duelist</span></div>
+          <div class="hp-bar"><div class="hp-fill player-fill" id="player-hp-fill"></div><span class="hp-text" id="player-hp-text">26 / 26</span></div>
+          <div class="energy-pips" id="player-energy"></div>
+        </div>
+      </div>
+      <div id="hand"></div>
+      <div id="controls">
+        <button id="end-turn">END TURN ⏭</button>
+        <div class="small-controls">
+          <button id="help-button" title="How to play">?</button>
+          <button id="mute-button" title="Sound on/off">🔊</button>
+          <button id="restart-button" title="Restart duel">↻</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Title screen -->
+    <div id="title-screen" class="overlay">
+      <div class="title-inner">
+        <div class="title-suits"><span class="suit-ember">▲</span><span class="suit-tide">●</span><span class="suit-thorn">✦</span><span class="suit-storm">◆</span></div>
+        <h1>ASHFALL<br>DUELS</h1>
+        <p class="tagline">A three-lane card duel against the Warden of the ash gate.<br>
+        Play a second card of the same suit in one turn to trigger <b>Resonance +1/+1</b>.</p>
+        <div id="title-fan"></div>
+        <button id="play-button">⚔ &nbsp;BEGIN THE DUEL</button>
+        <p class="title-how">Click a card, then a lane · Click a ready creature, then its target · Guards must be attacked first · Enter ends your turn</p>
+      </div>
+    </div>
+
+    <!-- Victory / defeat screen -->
+    <div id="end-screen" class="overlay hidden">
+      <div class="end-inner">
+        <div id="end-glyph">🏆</div>
+        <h2 id="end-title">VICTORY</h2>
+        <p id="end-subtitle">The ash gate stands open.</p>
+        <div id="end-stats"></div>
+        <button id="again-button">↻ &nbsp;DUEL AGAIN</button>
+      </div>
+    </div>
+
+    <!-- Help panel -->
+    <div id="help-panel" class="overlay hidden">
+      <div class="help-inner">
+        <h2>How to duel</h2>
+        <ul>
+          <li><b>Goal:</b> bring the Warden from 26 life to 0 before he does the same to you.</li>
+          <li><b>Energy</b> grows by 1 each turn (max 8) and refills. Cards cost the gem in their corner.</li>
+          <li><b>Three lanes:</b> each holds one of your creatures. Click a card, then an empty lane.</li>
+          <li><b>Attack:</b> click a glowing creature, then an enemy creature or the Warden himself. Creatures strike back.</li>
+          <li><b>Keywords:</b> ⚡ Swift attacks at once · 🛡 Guard must be attacked first · 🩸 Drain heals your hero.</li>
+          <li><b>Resonance:</b> the second card of one suit (▲ Ember ● Tide ✦ Thorn ◆ Storm) in a turn gains +1/+1.</li>
+          <li><b>Intent:</b> the banner always tells you what the Warden plans next. Counter it.</li>
+          <li><b>Keys:</b> 1–8 pick a card · Q/W/E choose a lane · Enter ends the turn · Esc cancels.</li>
+        </ul>
+        <button id="help-close">BACK TO THE DUEL</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="src/rng.js"></script>
+<script src="src/cards.js"></script>
+<script src="src/state.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
